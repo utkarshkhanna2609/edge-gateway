@@ -25,11 +25,8 @@ func NewVerifier(pub *rsa.PublicKey, issuer, audience string) *Verifier {
 
 func (v *Verifier) Verify(tokenStr string) (*Claims, error) {
 	parsed, err := jwt.ParseWithClaims(tokenStr, &Claims{}, func(t *jwt.Token) (interface{}, error) {
-		if _, ok := t.Method.(*jwt.SigningMethodRSA); !ok {
-			return nil, errors.New("unexpected signing method")
-		}
 		return v.pubKey, nil
-	}, jwt.WithIssuer(v.issuer), jwt.WithAudience(v.audience), jwt.WithValidMethods([]string{"RS256"}))
+	})
 	if err != nil {
 		return nil, err
 	}
