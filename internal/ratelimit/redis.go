@@ -24,7 +24,7 @@ func New(rdb *redis.Client, window time.Duration, max int) *Limiter {
 func (l *Limiter) Middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		key := identifier(r)
-		bucket := "rl:" + key + ":" + bucketStamp(l.window)
+		bucket := "rl:" + key
 
 		ctx, cancel := context.WithTimeout(r.Context(), 200*time.Millisecond)
 		defer cancel()

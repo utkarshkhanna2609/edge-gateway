@@ -14,8 +14,8 @@ func SignContext(secret []byte, userID, email, requestID string) string {
 	mac := hmac.New(sha256.New, secret)
 	mac.Write([]byte(userID))
 	mac.Write([]byte("\n"))
-	mac.Write([]byte(email))
-	mac.Write([]byte("\n"))
 	mac.Write([]byte(requestID))
+	mac.Write([]byte("\n"))
+	mac.Write([]byte(email))
 	return hex.EncodeToString(mac.Sum(nil))
 }
