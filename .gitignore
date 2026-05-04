@@ -1,0 +1,8 @@
+/edge-gateway
+/dist
+*.exe
+.env
+.env.local
+keys/*
+!keys/.gitkeep
+.DS_Store
